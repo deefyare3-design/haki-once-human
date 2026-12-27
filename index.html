@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haki · Once Human Sticker Library</title>
+  <style>
+    :root {
+      --bg: #0f0d15;
+      --surface: #181522;
+      --surface-2: #221d30;
+      --border: #2f2942;
+      --text: #f3f0fa;
+      --muted: #a69eb8;
+      --accent: #b79df7;
+      --accent-ink: #14101f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: grid; place-items: center; background: var(--accent); color: var(--accent-ink);
+    }
+    .brand-sub { color: var(--muted); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .fav-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 14px; cursor: pointer; font: inherit;
+    }
+    .fav-btn[aria-pressed="true"] { border-color: var(--accent); }
+    .hero {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding: 34px 0 24px; flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 3rem); }
+    .lead { margin: 0; color: var(--muted); }
+    .controls { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .search, .select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 14px; font: inherit;
+    }
+    .search { flex: 1 1 280px; }
+    .color-section { margin: 28px 0 22px; }
+    .color-section h2 { margin: 0 0 12px; font-size: 1.25rem; }
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .color-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 68px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+    .color-card:hover { border-color: var(--accent); }
+    .swatch {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 9px;
+      border: 1px solid #ffffff26;
+    }
+    .color-info { min-width: 0; }
+    .color-name { display: block; font-weight: 700; font-size: .86rem; }
+    .color-code { display: block; color: var(--muted); font-size: .72rem; margin-top: 3px; }
+    .copy-status {
+      min-height: 20px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 7px 14px; cursor: pointer; font: inherit; font-size: .9rem;
+    }
+    .pill[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+    .count { color: var(--muted); font-size: .9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-top { display: flex; justify-content: flex-end; }
+    .heart { background: none; border: 0; color: var(--muted); font-size: 1.15rem; cursor: pointer; }
+    .heart.active { color: #ff6b9d; }
+    .art {
+      height: 120px; border-radius: 10px; background: var(--surface-2);
+      display: grid; place-items: center; font-size: 3rem;
+    }
+    .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .78rem; }
+    .name { font-weight: 700; font-size: 1rem; }
+    .copy {
+      background: var(--accent); color: var(--accent-ink); border: 0;
+      border-radius: 9px; padding: 9px 12px; font-weight: 600; cursor: pointer; font: inherit;
+    }
+    .code { color: var(--muted); font-size: .76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .empty { grid-column: 1 / -1; color: var(--muted); padding: 30px 0; text-align: center; }
+    footer { margin-top: 36px; color: var(--muted); font-size: .85rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="logo" aria-hidden="true">H</span>
+        <span>Haki</span>
+        <span class="brand-sub">Once Human</span>
+      </div>
+      <button class="fav-btn" id="favFilter" type="button" aria-pressed="false">Favorites <span id="favCount">0</span></button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Sticker library</h1>
+        <p class="lead">Pick a sticker, copy its code and paste it into Once Human chat.</p>
+      </div>
+      <div aria-hidden="true" style="font-size:2.2rem;">✨🦙💛</div>
+    </section>
+
+    <section class="color-section" aria-labelledby="world-chat-colors">
+      <h2 id="world-chat-colors">World chat colors</h2>
+      <div class="color-grid" id="colorGrid"></div>
+      <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+    </section>
+
+    <div class="controls">
+      <input class="search" id="search" type="search" placeholder="Search stickers, packs or IDs" aria-label="Search stickers, packs or IDs">
+      <select class="select" id="pack" aria-label="Pack">
+        <option value="all">All packs</option>
+        <option value="Alpaca">Alpaca</option>
+      </select>
+    </div>
+
+    <div class="bar">
+      <div class="pills" id="pills" aria-label="Sticker categories">
+        <button class="pill" data-cat="all" type="button" aria-pressed="true">All stickers</button>
+        <button class="pill" data-cat="gel" type="button" aria-pressed="false">Gel chat</button>
+        <button class="pill" data-cat="pictures" type="button" aria-pressed="false">Pictures</button>
+        <button class="pill" data-cat="unmatched" type="button" aria-pressed="false">Unmatched</button>
+      </div>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <footer>Haki Sticker Library · Fan-made template</footer>
+  </div>
+
+  <script>
+    const worldChatColors = [
+      { name: "White", hex: "#FFFFFF" },
+      { name: "Silver", hex: "#C0C0C0" },
+      { name: "Gray", hex: "#808080" },
+      { name: "Black", hex: "#000000" },
+      { name: "Red", hex: "#FF4B4B" },
+      { name: "Rose", hex: "#FF70A6" },
+      { name: "Orange", hex: "#FF9F43" },
+      { name: "Gold", hex: "#FFD56A" },
+      { name: "Yellow", hex: "#FFF06A" },
+      { name: "Green", hex: "#66CC83" },
+      { name: "Mint", hex: "#63E6BE" },
+      { name: "Cyan", hex: "#69D2E7" },
+      { name: "Sky Blue", hex: "#72A7FF" },
+      { name: "Blue", hex: "#4D79FF" },
+      { name: "Purple", hex: "#A78BFA" },
+      { name: "Pink", hex: "#F687C5" }
+    ];
+
+    const stickers = [
+      { id: "89200014", name: "Are You Hurry", pack: "Alpaca", cat: "gel", glyph: "🦙", code: "#p(ui/dynamic_texpack/all_icon_89200014)" },
+      { id: "89200020", name: "Awesome", pack: "Alpaca", cat: "gel", glyph: "✨", code: "#p(ui/dynamic_texpack/all_icon_89200020)" },
+      { id: "89200016", name: "Come On", pack: "Alpaca", cat: "pictures", glyph: "😎", code: "#p(ui/dynamic_texpack/all_icon_89200016)" },
+      { id: "89200019", name: "Hateful", pack: "Alpaca", cat: "unmatched", glyph: "😤", code: "#p(ui/dynamic_texpack/all_icon_89200019)" }
+    ];
+    const favs = new Set();
+    let cat = "all", onlyFavs = false;
+
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const pack = document.getElementById("pack");
+    const count = document.getElementById("count");
+    const favCount = document.getElementById("favCount");
+    const favFilter = document.getElementById("favFilter");
+    const colorGrid = document.getElementById("colorGrid");
+    const copyStatus = document.getElementById("copyStatus");
+
+    function renderWorldChatColors() {
+      colorGrid.innerHTML = worldChatColors.map(color => `
+        <button class="color-card" type="button" data-color="${color.hex}" aria-label="Copy ${color.name} world chat code">
+          <span class="swatch" style="background:${color.hex}" aria-hidden="true"></span>
+          <span class="color-info">
+            <span class="color-name">${color.name}</span>
+            <span class="color-code">${color.hex}</span>
+          </span>
+        </button>
+      `).join("");
+    }
+
+    colorGrid.addEventListener("click", async e => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const card = target.closest("[data-color]");
+      if (!card) return;
+      const hex = card.dataset.color;
+      const tag = `<color=${hex}>text</color>`;
+      try {
+        await navigator.clipboard.writeText(tag);
+        copyStatus.textContent = `${hex} copied as ${tag}`;
+      } catch {
+        copyStatus.textContent = `Copy failed. World chat code: ${tag}`;
+      }
+    });
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const p = pack.value;
+      const list = stickers.filter(s =>
+        (!onlyFavs || favs.has(s.id)) &&
+        (cat === "all" || s.cat === cat) &&
+        (p === "all" || s.pack === p) &&
+        (!q || `${s.name} ${s.pack} ${s.id}`.toLowerCase().includes(q))
+      );
+      favCount.textContent = favs.size;
+      favFilter.setAttribute("aria-pressed", String(onlyFavs));
+      count.textContent = `${list.length} stickers · ${list.length} codes`;
+      if (list.length === 0) {
+        grid.innerHTML = '<p class="empty">No stickers found. Try changing your filters.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(s => `
+        <article class="card">
+          <div class="card-top">
+            <button class="heart ${favs.has(s.id) ? "active" : ""}" data-fav="${s.id}" type="button" aria-label="Toggle favorite for ${s.name}" aria-pressed="${favs.has(s.id)}">♥</button>
+          </div>
+          <div class="art" aria-hidden="true">${s.glyph}</div>
+          <div class="meta"><span>${s.pack}</span><span>${s.id}</span></div>
+          <div class="name">${s.name}</div>
+          <button class="copy" data-copy="${s.code}" type="button">Copy</button>
+          <div class="code">${s.code}</div>
+        </article>
+      `).join("");
+    }
+
+    grid.addEventListener("click", async e => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const favId = target.closest("[data-fav]")?.dataset.fav;
+      if (favId) {
+        favs.has(favId) ? favs.delete(favId) : favs.add(favId);
+        render();
+        return;
+      }
+      const button = target.closest("[data-copy]");
+      const code = button?.dataset.copy;
+      if (!button || !code) return;
+
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Copy failed";
+      }
+      setTimeout(() => {
+        if (button.isConnected) button.textContent = "Copy";
+      }, 1200);
+    });
+
+    document.getElementById("pills").addEventListener("click", e => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest("[data-cat]");
+      if (!btn) return;
+      cat = btn.dataset.cat;
+      document.querySelectorAll(".pill").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      render();
+    });
+
+    favFilter.addEventListener("click", () => {
+      onlyFavs = !onlyFavs;
+      render();
+    });
+    search.addEventListener("input", render);
+    pack.addEventListener("change", render);
+    renderWorldChatColors();
+    render();
+  </script>
+</body>
+</html>
